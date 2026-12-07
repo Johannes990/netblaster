@@ -20,9 +20,10 @@ int main(void) {
 
         // draw
         BeginDrawing();
+        ClearBackground(RAYWHITE);
+
         BeginMode3D(game.getCamera());
             game.draw();
-            ClearBackground(RAYWHITE);
         EndMode3D();
 
         EndDrawing();

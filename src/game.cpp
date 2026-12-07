@@ -5,6 +5,7 @@ void Game::initCamera() {
     camera_ = { 0 };
     camera_.position = { 0.0f, 2.0f, 4.0f };
     camera_.target = { 0.0f, 2.0f, 0.0f };
+
     camera_.up = { 0.0f, 1.0f, 0.0f };          // camera up vector - rotation towards target
     camera_.fovy = 60.0f;
     camera_.projection = CAMERA_PERSPECTIVE;
@@ -18,7 +19,7 @@ void Game::initColumns() {
     }
 }
 
-void Game::getInput() {
+void Game::getKeyboardInput() {
     if (IsKeyPressed(KEY_ONE)) {
         cameraMode_ = CAMERA_FREE;
         camera_.up = { 0.0f, 1.0f, 0.0f };  // reset roll
@@ -62,8 +63,15 @@ void Game::getInput() {
     }
 }
 
+void Game::getMouseInput() {
+    const float MOUSE_WHEEL_TO_FOVY = 1.0;
+    float wheel = GetMouseWheelMove();
+    camera_.fovy += wheel * MOUSE_WHEEL_TO_FOVY;
+}
+
 void Game::update() {
-    this->getInput();
+    this->getKeyboardInput();
+    this->getMouseInput();
 
     UpdateCamera(&camera_, cameraMode_);
 }

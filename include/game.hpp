@@ -13,7 +13,8 @@ public:
     void initCamera();
     void initColumns();
 
-    void getInput();
+    void getKeyboardInput();
+    void getMouseInput();
     void update();
 
     void drawCubes();
