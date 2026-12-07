@@ -1,0 +1,4 @@
+CompileFlags:
+  Add:
+    - "-IC:/Users/johan/RayLib/raylib/src"
+    - "-std=c++20"
