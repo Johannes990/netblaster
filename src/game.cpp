@@ -1,5 +1,6 @@
 #include "../include/game.hpp"
 #include "raylib.h"
+#include "raymath.h"
 
 void Game::initCamera() {
     camera_ = { 0 };
@@ -19,7 +20,7 @@ void Game::initColumns() {
     }
 }
 
-void Game::getKeyboardInput() {
+void Game::handleKeyboardInput() {
     if (IsKeyPressed(KEY_ONE)) {
         cameraMode_ = CAMERA_FREE;
         camera_.up = { 0.0f, 1.0f, 0.0f };  // reset roll
@@ -63,15 +64,39 @@ void Game::getKeyboardInput() {
     }
 }
 
-void Game::getMouseInput() {
-    const float MOUSE_WHEEL_TO_FOVY = 1.0;
+void Game::handleMouseInput() {
+
+    const float MOUSE_WHEEL_TO_FOVY = 1.0f;
+
     float wheel = GetMouseWheelMove();
-    camera_.fovy += wheel * MOUSE_WHEEL_TO_FOVY;
+    if (wheel == 0.0f) return;
+
+    if (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT)) {
+        camera_.fovy -= wheel * MOUSE_WHEEL_TO_FOVY;
+        camera_.fovy = Clamp(camera_.fovy, 15.0f, 90.0f);
+
+        return;
+    }
+
+    Vector3 offset = Vector3Subtract(camera_.position, camera_.target);
+    float distance = Vector3Length(offset);
+
+
+    if (distance > 0.005f) {
+        float newDistance =
+            distance - wheel * CAMERA_SPEED_WHILE_MOUSE_SCROLL;
+        newDistance = fmaxf(newDistance, CAMERA_DISTANCE_CLOSE_LIMIT);
+
+        camera_.position = Vector3Add(
+            camera_.target,
+            Vector3Scale(offset, newDistance / distance)
+        );
+    }
 }
 
 void Game::update() {
-    this->getKeyboardInput();
-    this->getMouseInput();
+    this->handleKeyboardInput();
+    this->handleMouseInput();
 
     UpdateCamera(&camera_, cameraMode_);
 }

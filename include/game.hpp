@@ -1,8 +1,11 @@
 #include "raylib.h"
+#include "raymath.h""
 #include "rcamera.h"
 
 
-#define MAX_COLS    20
+#define MAX_COLS                            20
+#define CAMERA_SPEED_WHILE_MOUSE_SCROLL     0.5
+#define CAMERA_DISTANCE_CLOSE_LIMIT         1.0
 
 class Game {
 public:
@@ -13,8 +16,8 @@ public:
     void initCamera();
     void initColumns();
 
-    void getKeyboardInput();
-    void getMouseInput();
+    void handleKeyboardInput();
+    void handleMouseInput();
     void update();
 
     void drawCubes();
