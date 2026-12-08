@@ -113,10 +113,36 @@ void Game::drawCubes() {
 }
 
 void Game::drawRoom() {
-    DrawPlane({ 0.0f, 0.0f, 0.0f }, { 32.0f, 32.0f }, LIGHTGRAY);
-    DrawCube({ -16.0f, 2.5f, 0.0f }, 1.0f, 5.0f, 32.0f, BLUE);
-    DrawCube({ 16.0f, 2.5f, 0.0f }, 1.0f, 5.0f, 32.0f, LIME);
-    DrawCube({ 0.0f, 2.5f, 16.0f }, 32.0f, 5.0f ,1.0f, GOLD);
+    DrawCubeWiresV(
+        { 0.0f, 0.0f, -ROOM_SIDE_LENGTH / 2.0f },
+        { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
+        DARKGRAY
+    );
+    DrawCubeWiresV(
+        { 0.0f, 0.0f, ROOM_SIDE_LENGTH / 2.0f },
+        { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
+        DARKGRAY
+    );
+    DrawCubeWiresV(
+        { 0.0f, -ROOM_SIDE_LENGTH / 2.0f, 0.0f },
+        { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
+        DARKGRAY
+    );
+    DrawCubeWiresV(
+        { 0.0f, ROOM_SIDE_LENGTH / 2.0f, 0.0f },
+        { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
+        DARKGRAY
+    );
+    DrawCubeWiresV(
+        { -ROOM_SIDE_LENGTH / 2.0f, 0.0f, 0.0f },
+        { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
+        DARKGRAY
+    );
+    DrawCubeWiresV(
+        { ROOM_SIDE_LENGTH / 2.0f, 0.0f, 0.0f },
+        { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
+        DARKGRAY
+    );
 }
 
 void Game::draw() {
