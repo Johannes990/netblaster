@@ -1,6 +1,10 @@
-#include "../include/game.hpp"
+#include <chrono>
+
 #include "raylib.h"
 #include "raymath.h"
+
+#include "../include/game.hpp"
+#include "./utils.cpp"
 
 void Game::initCamera() {
     camera_ = { 0 };
@@ -10,6 +14,8 @@ void Game::initCamera() {
     camera_.up = { 0.0f, 1.0f, 0.0f };          // camera up vector - rotation towards target
     camera_.fovy = 60.0f;
     camera_.projection = CAMERA_PERSPECTIVE;
+
+    cameraMode_ = CAMERA_FREE;
 }
 
 void Game::initColumns() {
@@ -24,43 +30,6 @@ void Game::handleKeyboardInput() {
     if (IsKeyPressed(KEY_ONE)) {
         cameraMode_ = CAMERA_FREE;
         camera_.up = { 0.0f, 1.0f, 0.0f };  // reset roll
-    }
-
-    if (IsKeyPressed(KEY_TWO)) {
-        cameraMode_ = CAMERA_FIRST_PERSON;
-        camera_.up = { 0.0f, 1.0f, 0.0f };  // reset roll
-    }
-
-    if (IsKeyPressed(KEY_THREE)) {
-        cameraMode_ = CAMERA_THIRD_PERSON;
-        camera_.up = { 0.0f, 1.0f, 0.0f };  // reset roll
-    }
-
-    if (IsKeyPressed(KEY_FOUR)) {
-        cameraMode_ = CAMERA_ORBITAL;
-        camera_.up = { 0.0f, 1.0f, 0.0f };  // reset roll
-    }
-
-    if (IsKeyPressed(KEY_P)) {
-        if (camera_.projection == CAMERA_PERSPECTIVE) {
-            // Create isometric view
-            cameraMode_ = CAMERA_THIRD_PERSON;
-            // target distance is related to render distance in the ortographic projection
-            camera_.position = { 0.0f, 2.0f, -100.0f };
-            camera_.target = { 0.0f, 2.0f, 0.0f };
-            camera_.up = { 0.0f, 1.0f, 0.0f };
-            camera_.projection = CAMERA_ORTHOGRAPHIC;
-            camera_.fovy = 20.0;    // near plane width in camera ortographic
-            CameraYaw(&camera_, -135*DEG2RAD, true);
-            CameraPitch(&camera_, -45*DEG2RAD, true, true, false);
-        } else if (camera_.projection == CAMERA_ORTHOGRAPHIC) {
-            cameraMode_ = CAMERA_THIRD_PERSON;
-            camera_.position = { 0.0f, 2.0f, 10.0f };
-            camera_.target = { 0.0f, 2.0f, 0.0f };
-            camera_.up = { 0.0f, 1.0f, 0.0f };
-            camera_.projection = CAMERA_PERSPECTIVE;
-            camera_.fovy = 60.0;
-        }
     }
 }
 
@@ -116,36 +85,80 @@ void Game::drawRoom() {
     DrawCubeWiresV(
         { 0.0f, 0.0f, -ROOM_SIDE_LENGTH / 2.0f },
         { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
-        DARKGRAY
+        ROOM_WALL_WIRE_COLOR
+    );
+    DrawCubeV(
+        { 0.0f, 0.0f, -ROOM_SIDE_LENGTH / 2.0f },
+        { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
+        ROOM_WALL_COLOR
     );
     DrawCubeWiresV(
         { 0.0f, 0.0f, ROOM_SIDE_LENGTH / 2.0f },
         { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
-        DARKGRAY
+        ROOM_WALL_WIRE_COLOR
+    );
+    DrawCubeV(
+        { 0.0f, 0.0f, ROOM_SIDE_LENGTH / 2.0f },
+        { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
+        ROOM_WALL_COLOR
     );
     DrawCubeWiresV(
         { 0.0f, -ROOM_SIDE_LENGTH / 2.0f, 0.0f },
-        { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
-        DARKGRAY
+        { ROOM_SIDE_LENGTH, 1.0f, ROOM_SIDE_LENGTH },
+        ROOM_WALL_WIRE_COLOR
+    );
+    DrawCubeV(
+        { 0.0f, -ROOM_SIDE_LENGTH / 2.0f, 0.0f },
+        { ROOM_SIDE_LENGTH, 1.0f, ROOM_SIDE_LENGTH },
+        ROOM_WALL_COLOR
     );
     DrawCubeWiresV(
         { 0.0f, ROOM_SIDE_LENGTH / 2.0f, 0.0f },
-        { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
-        DARKGRAY
+        { ROOM_SIDE_LENGTH, 1.0f, ROOM_SIDE_LENGTH },
+        ROOM_WALL_WIRE_COLOR
+    );
+    DrawCubeV(
+        { 0.0f, ROOM_SIDE_LENGTH / 2.0f, 0.0f },
+        { ROOM_SIDE_LENGTH, 1.0f, ROOM_SIDE_LENGTH },
+        ROOM_WALL_COLOR
     );
     DrawCubeWiresV(
         { -ROOM_SIDE_LENGTH / 2.0f, 0.0f, 0.0f },
-        { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
-        DARKGRAY
+        { 1.0f , ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH },
+        ROOM_WALL_WIRE_COLOR
+    );
+    DrawCubeV(
+        { -ROOM_SIDE_LENGTH / 2.0f, 0.0f, 0.0f },
+        { 1.0f , ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH },
+        ROOM_WALL_COLOR
     );
     DrawCubeWiresV(
         { ROOM_SIDE_LENGTH / 2.0f, 0.0f, 0.0f },
-        { ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH, 1.0f },
-        DARKGRAY
+        { 1.0f , ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH },
+        ROOM_WALL_WIRE_COLOR
     );
+    DrawCubeV(
+        { ROOM_SIDE_LENGTH / 2.0f, 0.0f, 0.0f },
+        { 1.0f , ROOM_SIDE_LENGTH, ROOM_SIDE_LENGTH },
+        ROOM_WALL_COLOR
+    );
+}
+
+void Game::drawNodes() {
+    auto now = std::chrono::system_clock::now();
+    if (now - start_time_ > std::chrono::seconds(2)) {
+        Vector3 min = Vector3 { 10.0, 10.0, 10.0 };
+        Vector3 max = Vector3 { 50.0, 50.0, 50.0 };
+
+        Vector3 start = randBoundedVec3(min, max);
+        Vector3 end = randBoundedVec3(min, max);
+
+        DrawLine3D(start, end, WHITE);
+    }
 }
 
 void Game::draw() {
     this->drawRoom();
     this->drawCubes();
+    this->drawNodes();
 }
