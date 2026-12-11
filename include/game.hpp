@@ -4,8 +4,8 @@
 #include <chrono>
 
 #include "raylib.h"
-#include "raymath.h"
 #include "rcamera.h"
+#include "net.hpp"
 
 
 #define MAX_COLS                            20
@@ -14,16 +14,18 @@
 #define ROOM_SIDE_LENGTH                    1000.0f // room is a cube
 #define ROOM_WALL_COLOR                     BLACK
 #define ROOM_WALL_WIRE_COLOR                DARKGRAY
+#define LINE_DRAW_INTERVAL                  3
 
 class Game {
 public:
-    Game(){
+    Game(): net_(ROOM_SIDE_LENGTH) {
         cameraMode_ = CAMERA_FIRST_PERSON;
         start_time_ = std::chrono::system_clock::now();
+        last_line_draw_time_ = std::chrono::system_clock::now();
+        net_.initialize();
     };
 
     void initCamera();
-    void initColumns();
 
     void handleKeyboardInput();
     void handleMouseInput();
@@ -38,11 +40,16 @@ public:
 
 private:
     std::chrono::system_clock::time_point start_time_;
+    std::chrono::system_clock::time_point last_line_draw_time_;
     Camera camera_;
     int cameraMode_;
-    float heights_[MAX_COLS] = { 0 };
-    Vector3 positions_[MAX_COLS] = { 0 };
-    Color colors_[MAX_COLS] = { 0 };
+
+    Vector3 min_ = Vector3 { 10.0, 10.0, 10.0 };
+    Vector3 max_ = Vector3 { 50.0, 50.0, 50.0 };
+    Vector3 start_ = min_;
+    Vector3 end_ = max_;
+
+    Net net_;
 };
 
 #endif  // DIM3_GAME_HPP_H_

@@ -1,5 +1,7 @@
 #include "../include/game.hpp"
 #include "raylib.h"
+#include <chrono>
+#include <string>
 
 
 int main(void) {
@@ -9,7 +11,7 @@ int main(void) {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "3d game");
     Game game = Game();
     game.initCamera();
-    game.initColumns();
+    auto previous_t = std::chrono::system_clock::now();
     DisableCursor();
 
     SetTargetFPS(60);
@@ -24,7 +26,21 @@ int main(void) {
 
         BeginMode3D(game.getCamera());
             game.draw();
+            auto draw_t = std::chrono::system_clock::now();
+            auto duration = draw_t - previous_t;
+
+            auto frame_ms =
+                std::chrono::duration_cast<std::chrono::milliseconds>(
+                    draw_t - previous_t
+                ).count();
+
+            previous_t = draw_t;
+
+            std::string frame_time_banner = "frame duration: " + std::to_string(frame_ms) + " ms";
+
         EndMode3D();
+
+        DrawText(frame_time_banner.c_str(), 20, 20, 25, WHITE);
 
         EndDrawing();
     }

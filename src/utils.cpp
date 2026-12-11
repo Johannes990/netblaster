@@ -1,5 +1,6 @@
 #include "raylib.h"
-#include "raymath.h"
+
+#include "../include/utils.hpp"
 
 Vector3 randBoundedVec3(Vector3 min, Vector3 max) {
     float x = GetRandomValue(min.x, max.x);

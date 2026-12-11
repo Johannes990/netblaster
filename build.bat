@@ -7,7 +7,7 @@ set "GAME_INCLUDE_DIR=C:\USers\johan\code_snippets\3d_game\include"
 
 set "OUTPUT=%~dpn1.exe"
 
-cl /nologo /O2 /TP /MD /I"%RAYLIB_INCLUDE_DIR%" /I"%GAME_INCLUDE_DIR%" "%~dp0src\main.cpp" "%~dp0src\game.cpp" ^
+cl /nologo /O2 /TP /MD /I"%RAYLIB_INCLUDE_DIR%" /I"%GAME_INCLUDE_DIR%" "%~dp0src\main.cpp" "%~dp0src\game.cpp" "%~dp0src\net.cpp" "%~dp0src\utils.cpp" ^
     /link /OUT:"%OUTPUT%" /LIBPATH:"%RAYLIB_LIB_DIR%" ^
     raylib.lib opengl32.lib gdi32.lib winmm.lib user32.lib shell32.lib
 

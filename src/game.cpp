@@ -4,7 +4,7 @@
 #include "raymath.h"
 
 #include "../include/game.hpp"
-#include "./utils.cpp"
+#include "../include/utils.hpp"
 
 void Game::initCamera() {
     camera_ = { 0 };
@@ -16,14 +16,6 @@ void Game::initCamera() {
     camera_.projection = CAMERA_PERSPECTIVE;
 
     cameraMode_ = CAMERA_FREE;
-}
-
-void Game::initColumns() {
-    for (int i = 0; i < MAX_COLS; i++) {
-        heights_[i] = (float)GetRandomValue(1, 12);
-        positions_[i] = { (float)GetRandomValue(-15, 15), heights_[i] / 2.0f, (float)GetRandomValue(-15, 15) };
-        colors_[i] = { (unsigned char)GetRandomValue(20, 255), (unsigned char)GetRandomValue(50, 100), 30, 255};
-    }
 }
 
 void Game::handleKeyboardInput() {
@@ -71,11 +63,6 @@ void Game::update() {
 }
 
 void Game::drawCubes() {
-    for (int i = 0; i < MAX_COLS; i++) {
-        DrawCube(positions_[i], 2.0f, heights_[i], 2.0f, colors_[i]);
-        DrawCubeWires(positions_[i], 2.0f, heights_[i], 2.0f, MAROON);
-    }
-
     // draw player cube
     DrawCube(camera_.target, 0.5f, 0.5f, 0.5f, PURPLE);
     DrawCubeWires(camera_.target, 0.5f, 0.5f, 0.5f, DARKPURPLE);
@@ -146,19 +133,19 @@ void Game::drawRoom() {
 
 void Game::drawNodes() {
     auto now = std::chrono::system_clock::now();
-    if (now - start_time_ > std::chrono::seconds(2)) {
-        Vector3 min = Vector3 { 10.0, 10.0, 10.0 };
-        Vector3 max = Vector3 { 50.0, 50.0, 50.0 };
 
-        Vector3 start = randBoundedVec3(min, max);
-        Vector3 end = randBoundedVec3(min, max);
-
-        DrawLine3D(start, end, WHITE);
+    if (now - last_line_draw_time_ > std::chrono::seconds(LINE_DRAW_INTERVAL)) {
+        start_ = randBoundedVec3(min_, max_);
+        end_ = randBoundedVec3(min_, max_);
+        last_line_draw_time_ = now;
     }
+
+    DrawLine3D(start_, end_, WHITE);
 }
 
 void Game::draw() {
     this->drawRoom();
     this->drawCubes();
     this->drawNodes();
+    net_.drawNet();
 }
