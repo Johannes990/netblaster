@@ -26,6 +26,10 @@ void Game::handleKeyboardInput() {
 }
 
 void Game::handleMouseInput() {
+    if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
+        Vector3 direction = Vector3Subtract(camera_.target, camera_.position);
+        this->bullets_.addBullet(camera_.position, direction);
+    }
 
     const float MOUSE_WHEEL_TO_FOVY = 1.0f;
 
@@ -41,7 +45,6 @@ void Game::handleMouseInput() {
 
     Vector3 offset = Vector3Subtract(camera_.position, camera_.target);
     float distance = Vector3Length(offset);
-
 
     if (distance > 0.005f) {
         float newDistance =
@@ -60,12 +63,7 @@ void Game::update() {
     this->handleMouseInput();
 
     UpdateCamera(&camera_, cameraMode_);
-}
-
-void Game::drawCubes() {
-    // draw player cube
-    DrawCube(camera_.target, 0.5f, 0.5f, 0.5f, PURPLE);
-    DrawCubeWires(camera_.target, 0.5f, 0.5f, 0.5f, DARKPURPLE);
+    this->bullets_.update(ROOM_SIDE_LENGTH / 2);
 }
 
 void Game::drawRoom() {
@@ -143,9 +141,27 @@ void Game::drawNodes() {
     DrawLine3D(start_, end_, WHITE);
 }
 
-void Game::draw() {
+void Game::draw3D() {
     this->drawRoom();
-    this->drawCubes();
     this->drawNodes();
     net_.drawNet();
+    this->bullets_.draw();
+}
+
+void Game::drawPlayerTarget(int centerX, int centerY) {
+    DrawCircle(centerX, centerY, this->overlay_.inner_radius, this->overlay_.inner_color);
+    DrawCircleLines(centerX, centerY, this->overlay_.outer_radius, this->overlay_.outer_color);
+
+    int half_crosshair_height = this->overlay_.crosshair_height / 2;
+    int half_crosshair_width = this->overlay_.crosshair_width / 2;
+    Vector2 horizontal_start = Vector2 {(float)centerX, (float)centerY - half_crosshair_height};
+    Vector2 horizontal_end = Vector2 {(float)centerX, (float)centerY + half_crosshair_height};
+    Vector2 vertical_start = Vector2 {(float)centerX - half_crosshair_width, (float)centerY};
+    Vector2 vertical_end = Vector2 {(float)centerX + half_crosshair_width, (float)centerY};
+    DrawLineEx(horizontal_start, horizontal_end, this->overlay_.crosshair_line_thickness, this->overlay_.crosshair_color);
+    DrawLineEx(vertical_start, vertical_end, this->overlay_.crosshair_line_thickness, this->overlay_.crosshair_color);
+}
+
+void Game::drawOverlay(int centerX, int centerY) {
+    this->drawPlayerTarget(centerX, centerY);
 }

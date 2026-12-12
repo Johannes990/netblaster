@@ -5,8 +5,8 @@
 
 
 int main(void) {
-    const int SCREEN_WIDTH = 1200;
-    const int SCREEN_HEIGHT = 800;
+    const int SCREEN_WIDTH = 1500;
+    const int SCREEN_HEIGHT = 1000;
 
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "3d game");
     Game game = Game();
@@ -25,7 +25,7 @@ int main(void) {
         ClearBackground(RAYWHITE);
 
         BeginMode3D(game.getCamera());
-            game.draw();
+            game.draw3D();
             auto draw_t = std::chrono::system_clock::now();
             auto duration = draw_t - previous_t;
 
@@ -39,6 +39,8 @@ int main(void) {
             std::string frame_time_banner = "frame duration: " + std::to_string(frame_ms) + " ms";
 
         EndMode3D();
+
+        game.drawOverlay(SCREEN_WIDTH / 2 ,SCREEN_HEIGHT / 2);
 
         DrawText(frame_time_banner.c_str(), 20, 20, 25, WHITE);
 

@@ -16,9 +16,9 @@ void Net::initialize() {
         origins_[i] = randBoundedVec3(min, max);
 
         float radius = GetRandomValue(2, NET_NODE_SIZE);
-        unsigned char red = GetRandomValue(50, 200);
-        unsigned char green = GetRandomValue(160, 255);
-        unsigned char blue = GetRandomValue(0, 100);
+        unsigned char red = GetRandomValue(50, 255);
+        unsigned char green = GetRandomValue(50, 255);
+        unsigned char blue = GetRandomValue(0, 200);
         radiuses_[i] = radius;
         colors_[i] = Color {red, green, blue, 255};
     }

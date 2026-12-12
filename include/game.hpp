@@ -3,6 +3,8 @@
 
 #include <chrono>
 
+#include "bullets.hpp"
+#include "overlay.hpp"
 #include "raylib.h"
 #include "rcamera.h"
 #include "net.hpp"
@@ -18,11 +20,13 @@
 
 class Game {
 public:
-    Game(): net_(ROOM_SIDE_LENGTH) {
+    Game(): net_(ROOM_SIDE_LENGTH), bullets_() {
+        CAMERA_MOVE_SPEED = 2.0;
         cameraMode_ = CAMERA_FIRST_PERSON;
         start_time_ = std::chrono::system_clock::now();
         last_line_draw_time_ = std::chrono::system_clock::now();
         net_.initialize();
+        overlay_.initialize();
     };
 
     void initCamera();
@@ -31,10 +35,11 @@ public:
     void handleMouseInput();
     void update();
 
-    void drawCubes();
+    void drawPlayerTarget(int centerX, int centerY);
     void drawRoom();
     void drawNodes();
-    void draw();
+    void draw3D();
+    void drawOverlay(int centerX, int centerY);
 
     Camera getCamera() { return camera_; }
 
@@ -50,6 +55,8 @@ private:
     Vector3 end_ = max_;
 
     Net net_;
+    Overlay overlay_;
+    Bullets bullets_;
 };
 
 #endif  // DIM3_GAME_HPP_H_
