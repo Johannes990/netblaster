@@ -15,7 +15,6 @@ void Bullets::update(int half_room_size) {
         }
 
         if (collisionWithRoom(this->current_positions_[i], half_room_size)) {
-            TraceLog(LOG_INFO, "bullet %d impacted the wall", i);
             this->alive_[i] = false;
             this->impact_time_[i] = this->bullet_properties_.impact_time;
             continue;

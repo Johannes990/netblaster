@@ -4,6 +4,7 @@
 #include <chrono>
 
 #include "bullets.hpp"
+#include "game_camera.hpp"
 #include "overlay.hpp"
 #include "raylib.h"
 #include "rcamera.h"
@@ -20,16 +21,16 @@
 
 class Game {
 public:
-    Game(): net_(ROOM_SIDE_LENGTH), bullets_() {
-        CAMERA_MOVE_SPEED = 2.0;
-        cameraMode_ = CAMERA_FIRST_PERSON;
+    Game(): net_(ROOM_SIDE_LENGTH), bullets_(), camera() {
+        // cameraMode_ = CAMERA_FIRST_PERSON;
         start_time_ = std::chrono::system_clock::now();
         last_line_draw_time_ = std::chrono::system_clock::now();
         net_.initialize();
         overlay_.initialize();
+        camera.initialize();
     };
 
-    void initCamera();
+    // void initCamera();
 
     void handleKeyboardInput();
     void handleMouseInput();
@@ -41,13 +42,14 @@ public:
     void draw3D();
     void drawOverlay(int centerX, int centerY);
 
-    Camera getCamera() { return camera_; }
+    GameCamera camera;
 
 private:
     std::chrono::system_clock::time_point start_time_;
     std::chrono::system_clock::time_point last_line_draw_time_;
-    Camera camera_;
-    int cameraMode_;
+    // Camera camera_;
+    // int cameraMode_;
+
 
     Vector3 min_ = Vector3 { 10.0, 10.0, 10.0 };
     Vector3 max_ = Vector3 { 50.0, 50.0, 50.0 };
