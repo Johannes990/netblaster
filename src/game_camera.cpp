@@ -12,8 +12,7 @@ void GameCamera::initialize() {
 }
 
 // from raylib source code, we will change this to our specific camera
-void GameCamera::update()
-{
+void GameCamera::update() {
     Vector2 mousePositionDelta = GetMouseDelta();
 
     bool moveInWorldPlane = ((mode_ == CAMERA_FIRST_PERSON) || (mode_ == CAMERA_THIRD_PERSON));
@@ -44,15 +43,12 @@ void GameCamera::update()
     if (IsKeyDown(KEY_S)) CameraMoveForward(&camera, -cameraMoveSpeed, moveInWorldPlane);
     if (IsKeyDown(KEY_D)) CameraMoveRight(&camera, cameraMoveSpeed, moveInWorldPlane);
 
-    if (mode_ == CAMERA_FREE)
-    {
+    if (mode_ == CAMERA_FREE) {
         if (IsKeyDown(KEY_SPACE)) CameraMoveUp(&camera, cameraMoveSpeed);
         if (IsKeyDown(KEY_LEFT_CONTROL)) CameraMoveUp(&camera, -cameraMoveSpeed);
     }
 
-
-    if ((mode_ == CAMERA_THIRD_PERSON) || (mode_ == CAMERA_ORBITAL) || (mode_ == CAMERA_FREE))
-    {
+    if ((mode_ == CAMERA_THIRD_PERSON) || (mode_ == CAMERA_ORBITAL) || (mode_ == CAMERA_FREE)) {
         // Zoom target distance
         CameraMoveToTarget(&camera, -GetMouseWheelMove());
         if (IsKeyPressed(KEY_KP_SUBTRACT)) CameraMoveToTarget(&camera, 2.0f);
