@@ -29,6 +29,8 @@ constexpr int PERF_GRAPH_HEIGHT = PERF_BOX_HEIGHT / PERF_MEASURE_COUNT;
 float max_frame_time = 0.00001;
 float max_update_time = 0.00001;
 float max_draw_time = 0.00001;
+
+bool full_buffer = false;
 std::array<float, HISTORY_SIZE> frame_times{};
 std::array<float, HISTORY_SIZE> update_times{};
 std::array<float, HISTORY_SIZE> draw_times{};
@@ -37,6 +39,9 @@ int next_idx = 0;
 std::chrono::time_point<std::chrono::system_clock> start;
 
 void drawPerfGraphs() {
+    float frame_time_sum = 0.0;
+    float update_time_sum = 0.0;
+    float draw_time_sum = 0.0;
     constexpr int padding = 3;
     constexpr int label_width = 140;
 
@@ -55,6 +60,21 @@ void drawPerfGraphs() {
         max_frame_time, max_update_time, max_draw_time
     };
 
+    for (int i = 0; i < HISTORY_SIZE; i++) {
+        frame_time_sum += frame_times[i];
+        draw_time_sum += draw_times[i];
+        update_time_sum += update_times[i];
+    }
+
+    float avg_frame_time = frame_time_sum / (float)next_idx;
+    float avg_draw_time = draw_time_sum / (float)next_idx;
+    float avg_update_time = update_time_sum / (float)next_idx;
+    if (full_buffer) {
+        avg_frame_time = frame_time_sum / (float)HISTORY_SIZE;
+        avg_draw_time = draw_time_sum / (float)HISTORY_SIZE;
+        avg_update_time = update_time_sum / (float)HISTORY_SIZE;
+    }
+
     for (int graph = 0; graph < PERF_MEASURE_COUNT; ++graph) {
         const int graph_top = PERF_BOX_O_Y + graph * PERF_GRAPH_HEIGHT;
         const int graph_bottom = graph_top + PERF_GRAPH_HEIGHT;
@@ -72,6 +92,7 @@ void drawPerfGraphs() {
         DrawText(TextFormat("%s max: %.2f ms", labels[graph], max_time),
                  PERF_BOX_O_X + PERF_BOX_WIDTH - label_width,
                  graph_top + 4, 10, WHITE);
+
 
         int previous_x = 0;
         int previous_y = 0;
@@ -101,6 +122,10 @@ void drawPerfGraphs() {
 
         DrawCircle(marker_x, marker_y, 3, WHITE);
     }
+
+    DrawText(TextFormat("average frame time: %f", avg_frame_time), PERF_BOX_O_X + padding, PERF_BOX_O_Y + padding, 10, WHITE);
+    DrawText(TextFormat("average update time: %f", avg_update_time), PERF_BOX_O_X + padding, PERF_BOX_O_Y + padding + PERF_GRAPH_HEIGHT, 10, WHITE);
+    DrawText(TextFormat("average draw time: %f", avg_draw_time), PERF_BOX_O_X + padding, PERF_BOX_O_Y + padding + PERF_GRAPH_HEIGHT * 2, 10, WHITE);
 }
 
 #endif
@@ -159,6 +184,9 @@ int main(void) {
         game.drawOverlay(SCREEN_WIDTH / 2 ,SCREEN_HEIGHT / 2);
 
         #if defined(PERF_MEASURE)
+        if (next_idx == HISTORY_SIZE - 1) {
+            full_buffer = true;
+        }
         next_idx = (next_idx + 1) % HISTORY_SIZE;
         drawPerfGraphs();
         #endif
