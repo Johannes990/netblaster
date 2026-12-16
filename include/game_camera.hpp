@@ -4,6 +4,7 @@
 #include "raylib.h"
 #include "rcamera.h"
 
+
 struct CameraProperties {
     float camera_move_speed;
     float camera_rotation_speed;

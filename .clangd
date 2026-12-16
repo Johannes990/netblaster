@@ -1,4 +1,5 @@
 CompileFlags:
   Add:
     - "-IC:/Users/johan/RayLib/raylib/src"
+    - "-IX:/raylib/raylib-6.2_win64_msvc16/include"
     - "-std=c++20"
