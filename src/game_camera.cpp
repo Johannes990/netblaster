@@ -11,7 +11,6 @@ void GameCamera::initialize() {
     this->camera.projection = CAMERA_PERSPECTIVE;
 }
 
-// from raylib source code, we will change this to our specific camera
 void GameCamera::update() {
     Vector2 mousePositionDelta = GetMouseDelta();
 
