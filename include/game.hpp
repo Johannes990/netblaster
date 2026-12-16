@@ -6,6 +6,7 @@
 #include "bullets.hpp"
 #include "game_camera.hpp"
 #include "overlay.hpp"
+#include "player.hpp"
 #include "raylib.h"
 #include "net.hpp"
 
@@ -20,11 +21,12 @@
 
 class Game {
 public:
-    Game(): net_(ROOM_SIDE_LENGTH), bullets_(), camera() {
+    Game(): net_(ROOM_SIDE_LENGTH), bullets_(), camera(), player_() {
         start_time_ = std::chrono::system_clock::now();
         last_line_draw_time_ = std::chrono::system_clock::now();
         net_.initialize();
         overlay_.initialize();
+        player_.initialize();
         camera.initialize();
     };
 
@@ -52,6 +54,7 @@ private:
     Net net_;
     Overlay overlay_;
     Bullets bullets_;
+    Player player_;
 };
 
 #endif  // DIM3_GAME_HPP_H_

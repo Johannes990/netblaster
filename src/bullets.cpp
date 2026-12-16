@@ -1,4 +1,5 @@
 #include "../include/bullets.hpp"
+#include "../include/utils.hpp"
 #include "raylib.h"
 #include "raymath.h"
 
@@ -21,11 +22,9 @@ void Bullets::update(int half_room_size) {
         }
 
         this->previous_positions_[i] = this->current_positions_[i];
-        this->current_positions_[i] = Vector3{
-            this->current_positions_[i].x + (this->directions_[i].x * this->bullet_properties_.speed),
-            this->current_positions_[i].y + (this->directions_[i].y * this->bullet_properties_.speed),
-            this->current_positions_[i].z + (this->directions_[i].z * this->bullet_properties_.speed)
-        };
+        this->current_positions_[i] = updatePositionWithDirectionAndSpeed(this->current_positions_[i],
+                                                                          this->directions_[i],
+                                                                          this->bullet_properties_.speed);
     }
 }
 

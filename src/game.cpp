@@ -5,10 +5,21 @@
 
 
 void Game::handleKeyboardInput() {
-    // if (IsKeyPressed(KEY_ONE)) {
-    //     cameraMode_ = CAMERA_FREE;
-    //     camera_.up = { 0.0f, 1.0f, 0.0f };  // reset roll
-    // }
+    Vector3 direction{0};
+    float frameTime = GetFrameTime();
+    if (IsKeyPressed(KEY_W)) {
+        direction.y = 1.0;
+    }
+    if (IsKeyPressed(KEY_S)) {
+        direction.y = -1.0;
+    }
+    if (IsKeyPressed(KEY_A)) {
+        direction.x = 1.0;
+    }
+    if (IsKeyPressed(KEY_D)) {
+        direction.x = -1.0;
+    }
+    this->player_.translate(direction, frameTime);
 }
 
 void Game::handleMouseInput() {
@@ -47,7 +58,10 @@ void Game::handleMouseInput() {
 void Game::update() {
     this->handleKeyboardInput();
     this->handleMouseInput();
-    this->camera.update();
+    // this->camera.update();
+    Vector3 player_pos = player_.getPosition();
+    Vector3 newCameraPos = Vector3{ player_pos.x, player_pos.y, player_pos.z - 2.0f};
+    this->camera.camera.position = newCameraPos;
     this->bullets_.update(ROOM_SIDE_LENGTH / 2);
 }
 
@@ -131,6 +145,7 @@ void Game::draw3D() {
     // this->drawNodes();
     net_.drawNet();
     this->bullets_.draw();
+    this->player_.draw();
 }
 
 void Game::drawPlayerTarget(int centerX, int centerY) {

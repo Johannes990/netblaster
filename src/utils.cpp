@@ -9,3 +9,11 @@ Vector3 randBoundedVec3(Vector3 min, Vector3 max) {
 
     return Vector3 { x, y, z };
 }
+
+Vector3 updatePositionWithDirectionAndSpeed(const Vector3 position, const Vector3 direction, const float speed) {
+    return Vector3{
+        position.x + (direction.x * speed),
+        position.y + (direction.y * speed),
+        position.z + (direction.z * speed)
+    };
+}
