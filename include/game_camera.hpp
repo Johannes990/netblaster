@@ -27,7 +27,7 @@ struct GameCamera {
     Camera camera;
 
     void initialize();
-    void update();
+    void update(Vector3 player_pos);
 };
 
 #endif  // DIM3_GAME_CAMERA_HPP_H_

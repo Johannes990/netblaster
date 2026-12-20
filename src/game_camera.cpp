@@ -14,7 +14,9 @@ void GameCamera::initialize() {
     this->camera.projection = CAMERA_PERSPECTIVE;
 }
 
-void GameCamera::update() {
+void GameCamera::update(Vector3 player_pos) {
+    Vector3 newCameraPos = Vector3{ player_pos.x, player_pos.y, player_pos.z - 2.0f};
+    this->camera.position = newCameraPos;
     Vector2 mousePositionDelta = GetMouseDelta();
 
     bool moveInWorldPlane = ((mode == CAMERA_FIRST_PERSON) || (mode == CAMERA_THIRD_PERSON));

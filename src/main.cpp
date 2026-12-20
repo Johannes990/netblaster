@@ -5,6 +5,7 @@
 #include "raylib.h"
 
 #include "../include/game.hpp"
+#include "../include/game_camera.hpp"
 
 
 constexpr int SCREEN_WIDTH = 1500;
@@ -132,8 +133,10 @@ void drawPerfGraphs() {
 
 int main(void) {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "3d game");
-    Game game = Game();
+    Game game = Game{};
     game.initialize();
+    GameCamera game_camera = GameCamera{};
+    game_camera.initialize();
     DisableCursor();
 
     SetTargetFPS(60);
@@ -150,6 +153,7 @@ int main(void) {
         #endif
         // update
         game.update();
+        game_camera.update(game.player.position);
 
         #if defined(PERF_MEASURE)
         float update_time = (float)std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::system_clock::now() - start).count() / 1000.0f;
@@ -163,7 +167,7 @@ int main(void) {
         BeginDrawing();
         ClearBackground(BLACK);
 
-        BeginMode3D(game.camera.camera);
+        BeginMode3D(game_camera.camera);
 
             #if defined(PERF_MEASURE)
             start = std::chrono::system_clock::now();
