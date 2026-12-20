@@ -19,6 +19,3 @@ cl /nologo /O2 /TP /MD /favor:AMD64 /fp:fast /arch:AVX2 /I"%RAYLIB_INCLUDE_DIR%"
 if errorlevel 1 exit /b %errorlevel%
 
 "%OUTPUT%"
-
-# /fp:fast
-# /arch:AVX2

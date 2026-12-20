@@ -31,6 +31,8 @@ struct Game {
     void draw3D();
     void drawOverlay();
 
+    void unload();
+
     std::chrono::system_clock::time_point start_time;
     std::chrono::system_clock::time_point last_line_draw_time;
 

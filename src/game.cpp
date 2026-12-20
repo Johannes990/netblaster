@@ -145,3 +145,7 @@ void Game::draw3D() {
 void Game::drawOverlay() {
     this->overlay.draw();
 }
+
+void Game::unload() {
+    this->net.unload();
+}

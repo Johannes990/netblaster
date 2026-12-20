@@ -198,6 +198,9 @@ int main(void) {
         EndDrawing();
     }
 
+    // release resources
+    game.unload();
+
     CloseWindow();
 
     return 0;
