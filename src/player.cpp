@@ -9,7 +9,7 @@ void Player::initialize() {
     this->position = Vector3{ 0.0f, 0.0f, 0.0f };
     this->right = Vector3{ 1.0f, 0.0f, 0.0f };
     this->up = Vector3{ 0.0f, 1.0f, 0.0f };
-    this->speed = 1.0;
+    this->velocity = Vector3{ 0.0f, 0.0f, 0.0f};
     this->yaw = 0.0;
     this->pitch = 0.0;
     this->visual_yaw = this->yaw;
@@ -37,13 +37,16 @@ void Player::update(float dt) {
 }
 
 void Player::move(Vector3 input, float dt) {
-    Vector3 velocity = Vector3Add(
+    this->velocity = Vector3Add(
+        this->velocity,
         Vector3Add(
-            Vector3Scale(this->right, input.x * SIDEWAYS_MOVE_SPEED),
-            Vector3Scale(this->up, input.y * SIDEWAYS_MOVE_SPEED)),
-        Vector3Scale(this->direction, input.z * FORWARD_MOVE_SPEED)
+            Vector3Add(
+                Vector3Scale(this->right, input.x * SIDEWAYS_MOVE_SPEED),
+                Vector3Scale(this->up, input.y * SIDEWAYS_MOVE_SPEED)),
+            Vector3Scale(this->direction, input.z * FORWARD_MOVE_SPEED)
+        )
     );
-    this->position = Vector3Add(this->position, Vector3Scale(velocity, dt));
+    this->position = Vector3Add(this->position, Vector3Scale(this->velocity, dt));
 }
 
 void Player::draw() {

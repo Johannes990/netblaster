@@ -7,8 +7,10 @@
 
 #define LOOK_SENSITIVITY_X      0.001f
 #define LOOK_SENSITIVITY_Y      0.001f
-#define FORWARD_MOVE_SPEED      25.0f
-#define SIDEWAYS_MOVE_SPEED     5.0f
+#define FORWARD_MOVE_SPEED      1.0f
+#define FORWARD_ACCELERATION    13.0f
+#define SIDEWAYS_MOVE_SPEED     0.08f
+#define SIDEWAYS_ACCELERATION   4.0f
 #define ORIENTATION_ALIGN_RATE  8.0f
 #define PLAYER_LONG_LENGTH      2.0f
 #define PLAYER_SHORT_LENGTH     0.5f
@@ -18,7 +20,7 @@ struct Player {
     Vector3 direction;
     Vector3 right;
     Vector3 up;
-    float speed;
+    Vector3 velocity;
     float yaw;
     float pitch;
     float visual_yaw;
