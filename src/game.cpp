@@ -52,6 +52,7 @@ void Game::handleMouseInput() {
 void Game::update() {
     this->handleKeyboardInput();
     this->handleMouseInput();
+    this->player.update();
     this->bullets.update(ROOM_SIDE_LENGTH / 2);
 }
 

@@ -153,7 +153,7 @@ int main(void) {
         #endif
         // update
         game.update();
-        game_camera.update(game.player.position, game.player.direction);
+        game_camera.update(game.player.position, game.player.direction, game.player.up);
 
         #if defined(PERF_MEASURE)
         float update_time = (float)std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::system_clock::now() - start).count() / 1000.0f;

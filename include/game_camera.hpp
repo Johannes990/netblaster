@@ -13,7 +13,7 @@ struct CameraProperties {
 
     void initialize() {
         distance = 8.0;
-        height_offset = 3.0;
+        height_offset = 1.0;
         target_forward_offset = 10.0;
         target_up_offset = 2.0;
     }
@@ -25,7 +25,7 @@ struct GameCamera {
     Camera camera;
 
     void initialize();
-    void update(Vector3 player_pos, Vector3 player_forward);
+    void update(Vector3 player_pos, Vector3 player_forward, Vector3 player_up);
 };
 
 #endif  // DIM3_GAME_CAMERA_HPP_H_

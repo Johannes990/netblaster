@@ -12,6 +12,8 @@
 struct Player {
     Vector3 position;
     Vector3 direction;
+    Vector3 right;
+    Vector3 up;
     float speed;
     float yaw;
     float pitch;

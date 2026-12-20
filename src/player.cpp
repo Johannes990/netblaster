@@ -6,6 +6,8 @@
 void Player::initialize() {
     this->direction = Vector3{ 0.0f, 0.0f, -1.0f };
     this->position = Vector3{ 0.0f, 0.0f, 0.0f };
+    this->right = Vector3{ 1.0f, 0.0f, 0.0f };
+    this->up = Vector3{ 0.0f, 1.0f, 0.0f };
     this->speed = 1.0;
     this->yaw = 0.0;
     this->pitch = 0.0;
@@ -17,23 +19,26 @@ void Player::update() {
     Vector2 md = GetMouseDelta();
     this->yaw += md.x * LOOK_SENSITIVITY_X;
     this->pitch -= md.y * LOOK_SENSITIVITY_Y;
-    Clamp(this->pitch, -89.0, 89.0);
+    float clamp_amount = 89.0 * DEG2RAD;
+    this->pitch = Clamp(this->pitch, -clamp_amount, clamp_amount);
     this->direction = Vector3{
-        (float) sin(this->yaw) * (float) cos(this->pitch),
-        (float) sin(this->pitch),
-        (float) -cos(this->yaw) * (float) cos(this->pitch)
+        sinf(this->yaw) * cosf(this->pitch),
+        sinf(this->pitch),
+        -cosf(this->yaw) * cosf(this->pitch)
     };
+    this->right = { cosf(this->yaw), 0.0f, sinf(this->yaw) };
+    this->up = Vector3Normalize(Vector3CrossProduct(this->right, this->direction));
 }
 
-void Player::move(Vector3 local_input, float dt) {
-    Vector3 forward = direction;
-    Vector3 right = Vector3Normalize(Vector3CrossProduct(forward, {0.0, 1.0, 0.0}));
-    Vector3 up = {0.0, 1.0, 0.0};
-    Vector3 delta = {right.x * local_input.x, up.y * local_input.y, forward.z * local_input.z};
+void Player::move(Vector3 input, float dt) {
+    Vector3 delta = Vector3Add(
+        Vector3Add(Vector3Scale(this->right, input.x), Vector3Scale(this->up, input.y)),
+        Vector3Scale(this->direction, input.z)
+    );
     if (Vector3Length(delta) > 1.0) {
         delta = Vector3Normalize(delta);
     }
-    this->position += Vector3Scale(delta, dt * MOVE_SPEED);
+    this->position = Vector3Add(this->position, Vector3Scale(delta, dt * MOVE_SPEED));
 }
 
 void Player::draw() {
