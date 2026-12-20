@@ -32,8 +32,8 @@ void Bullets::update(int half_room_size) {
 
         this->previous_positions[i] = this->current_positions[i];
         this->current_positions[i] = updatePositionWithDirectionAndSpeed(this->current_positions[i],
-                                                                          this->directions[i],
-                                                                          this->bullet_properties.speed);
+                                                                         this->directions[i],
+                                                                         frameTime * this->bullet_properties.speed);
     }
 }
 
@@ -57,16 +57,15 @@ void Bullets::addBullet(Vector3 location, Vector3 direction) {
 
 void Bullets::draw() {
     for (int i = 0; i < MAX_BULLETS; i++) {
-        if (!this->alive[i] && this->impact_time[i] <= 0.0) {
+        if (!this->alive[i] && this->impact_time[i] > 0.0) {
+            DrawSphere(this->current_positions[i], 3.0f, this->bullet_properties.impact_color);
             continue;
         }
 
-        if (this->impact_time[i] > 0.0) {
-            DrawSphere(this->current_positions[i], 16, this->bullet_properties.impact_color);
+        if (this->alive[i]) {
+            DrawSphere(this->current_positions[i], this->bullet_properties.radius, this->bullet_properties.bullet_color);
+            DrawLine3D(this->current_positions[i], this->previous_positions[i], this->bullet_properties.tracer_color);
         }
-
-        DrawSphere(this->current_positions[i], this->bullet_properties.radius, this->bullet_properties.bullet_color);
-        DrawLine3D(this->current_positions[i], this->previous_positions[i], this->bullet_properties.tracer_color);
     }
 }
 

@@ -45,14 +45,17 @@ void Game::handleKeyboardInput() {
 
 void Game::handleMouseInput() {
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
-        this->bullets.addBullet(player.position, player.direction);
+        float muzzle = Vector3Length(this->player.size) * 0.5f + this->bullets.bullet_properties.radius;
+        Vector3 start = Vector3Add(this->player.position, Vector3Scale(this->player.direction, muzzle));
+        this->bullets.addBullet(start, player.direction);
     }
 }
 
 void Game::update() {
+    this->player.update();  // called before handleKeyboardInput to get current orientation
     this->handleKeyboardInput();
     this->handleMouseInput();
-    this->player.update();
+
     this->bullets.update(ROOM_SIDE_LENGTH / 2);
 }
 

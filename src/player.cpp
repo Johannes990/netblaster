@@ -43,6 +43,14 @@ void Player::move(Vector3 input, float dt) {
 
 void Player::draw() {
     DrawCubeV(this->position, this->size, this->color);
+    // DrawCylinderEx(
+    //     Vector3Subtract(this->position, this->size),
+    //     Vector3Add(this->position, this->size),
+    //     this->size.x,
+    //     this->size.x,
+    //     6,
+    //     this->color
+    // );
 }
 
 void Player::translate(const Vector3 newPosition, const float dt) {

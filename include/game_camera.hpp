@@ -13,9 +13,9 @@ struct CameraProperties {
 
     void initialize() {
         distance = 8.0;
-        height_offset = 1.0;
+        height_offset = -0.9;
         target_forward_offset = 10.0;
-        target_up_offset = 2.0;
+        target_up_offset = 1.1;
     }
 };
 

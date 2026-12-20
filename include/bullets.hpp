@@ -4,6 +4,7 @@
 #include "raylib.h"
 
 #define MAX_BULLETS         100
+#define BULLET_SPEED        100
 
 struct BulletProperties {
     float speed;
@@ -11,17 +12,17 @@ struct BulletProperties {
     Color tracer_color;
     Color bullet_color;
     Color impact_color;
-    int radius;
+    float radius;
     int tracer_line_width;
 
     void initialize() {
-        speed = 4.0;
+        speed = BULLET_SPEED;
         impact_time = 0.25;
         tracer_color = YELLOW;
         bullet_color = ORANGE;
         impact_color = RED;
-        radius = 3.0;
-        tracer_line_width = radius * 2;
+        radius = 0.1f;
+        tracer_line_width = radius;
     };
 };
 
