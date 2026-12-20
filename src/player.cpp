@@ -37,35 +37,20 @@ void Player::update(float dt) {
 }
 
 void Player::move(Vector3 input, float dt) {
-    Vector3 delta = Vector3Add(
-        Vector3Add(Vector3Scale(this->right, input.x), Vector3Scale(this->up, input.y)),
-        Vector3Scale(this->direction, input.z)
+    Vector3 velocity = Vector3Add(
+        Vector3Add(
+            Vector3Scale(this->right, input.x * SIDEWAYS_MOVE_SPEED),
+            Vector3Scale(this->up, input.y * SIDEWAYS_MOVE_SPEED)),
+        Vector3Scale(this->direction, input.z * FORWARD_MOVE_SPEED)
     );
-    if (Vector3Length(delta) > 1.0) {
-        delta = Vector3Normalize(delta);
-    }
-    this->position = Vector3Add(this->position, Vector3Scale(delta, dt * MOVE_SPEED));
+    this->position = Vector3Add(this->position, Vector3Scale(velocity, dt));
 }
 
 void Player::draw() {
-    // DrawCubeV(this->position, this->size, this->color);
-    // DrawCylinderEx(
-    //     Vector3Subtract(this->position, this->size),
-    //     Vector3Add(this->position, this->size),
-    //     this->size.x,
-    //     this->size.x,
-    //     6,
-    //     this->color
-    // );
     rlPushMatrix();
     rlTranslatef(this->position.x, this->position.y, this->position.z);
     rlRotatef(-this->visual_yaw * RAD2DEG, 0.0f, 1.0f, 0.0f);   // yaw around world Y
     rlRotatef(this->visual_pitch * RAD2DEG, 1.0, 0.0f, 0.0f);   // pitch around local X
     DrawCubeV(Vector3{ 0.0f, 0.0f, 0.0f }, this->size, this->color);
     rlPopMatrix();
-}
-
-void Player::translate(const Vector3 newPosition, const float dt) {
-    float velocity = dt * this->speed;
-    this->position = Vector3Add(this->position, newPosition);
 }

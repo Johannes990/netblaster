@@ -7,8 +7,9 @@
 
 #define LOOK_SENSITIVITY_X      0.001f
 #define LOOK_SENSITIVITY_Y      0.001f
-#define MOVE_SPEED              5.0f
-#define ORIENTATION_ALIGN_RATE  3.0f
+#define FORWARD_MOVE_SPEED      25.0f
+#define SIDEWAYS_MOVE_SPEED     5.0f
+#define ORIENTATION_ALIGN_RATE  8.0f
 #define PLAYER_LONG_LENGTH      2.0f
 #define PLAYER_SHORT_LENGTH     0.5f
 
@@ -29,7 +30,6 @@ struct Player {
     void update(float dt);
     void draw();
     void move(Vector3 local_input, float dt);
-    void translate(const Vector3 newPosition, const float dt);
 };
 
 #endif  // DIM3_PLAYER_HPP_H_
