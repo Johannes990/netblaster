@@ -25,30 +25,20 @@ struct BulletProperties {
     };
 };
 
-class Bullets {
-public:
-    Bullets(): bullet_properties_() {
-       bullet_properties_.initialize();
-       alive_idx_ = -1;
-       for (int i = 0; i < MAX_BULLETS; i++) {
-           alive_[i] = false;
-           impact_time_[i] = 0.0f;
-       }
-   }
+struct Bullets {
+    BulletProperties bullet_properties;
+    int alive_idx;
+    bool alive[MAX_BULLETS];
+    Vector3 current_positions[MAX_BULLETS] = {};
+    Vector3 previous_positions[MAX_BULLETS] = {};
+    Vector3 directions[MAX_BULLETS] = {};
+    float impact_time[MAX_BULLETS] = {};
 
-   void update(int half_room_size);
-   void addBullet(Vector3 location, Vector3 direction);
-   void draw();
-
-private:
+    void initialize();
+    void update(int half_room_size);
+    void addBullet(Vector3 location, Vector3 direction);
+    void draw();
     bool collisionWithRoom(Vector3 location, int room_size);
-    BulletProperties bullet_properties_;
-    int alive_idx_;
-    bool alive_[MAX_BULLETS];
-    Vector3 current_positions_[MAX_BULLETS] = {};
-    Vector3 previous_positions_[MAX_BULLETS] = {};
-    Vector3 directions_[MAX_BULLETS] = {};
-    float impact_time_[MAX_BULLETS] = {};
 };
 
 #endif  // DIM3_BULLETS_HPP_H_

@@ -133,7 +133,7 @@ void drawPerfGraphs() {
 int main(void) {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "3d game");
     Game game = Game();
-    // game.initCamera();
+    game.initialize();
     DisableCursor();
 
     SetTargetFPS(60);

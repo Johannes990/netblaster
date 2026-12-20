@@ -21,21 +21,13 @@ struct CameraProperties {
     }
 };
 
-class GameCamera {
-public:
-    GameCamera(): camera_properties_() {
-        camera_properties_.initialize();
-        mode_ = CAMERA_FREE;
-    }
-
+struct GameCamera {
+    CameraProperties camera_properties;
+    CameraMode mode;
     Camera camera;
 
     void initialize();
     void update();
-    // Camera getCamera() { return camera_; }
-private:
-    CameraProperties camera_properties_;
-    CameraMode mode_;
 };
 
 #endif  // DIM3_GAME_CAMERA_HPP_H_

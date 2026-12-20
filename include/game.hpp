@@ -21,14 +21,13 @@
 
 class Game {
 public:
-    Game(): net_(ROOM_SIDE_LENGTH), bullets_(), camera(), player_() {
+    Game(): camera() {
         start_time_ = std::chrono::system_clock::now();
         last_line_draw_time_ = std::chrono::system_clock::now();
-        net_.initialize();
-        overlay_.initialize();
-        player_.initialize();
         camera.initialize();
     };
+
+    void initialize();
 
     void handleKeyboardInput();
     void handleMouseInput();
@@ -46,15 +45,15 @@ private:
     std::chrono::system_clock::time_point start_time_;
     std::chrono::system_clock::time_point last_line_draw_time_;
 
-    Vector3 min_ = Vector3 { 10.0, 10.0, 10.0 };
-    Vector3 max_ = Vector3 { 50.0, 50.0, 50.0 };
-    Vector3 start_ = min_;
-    Vector3 end_ = max_;
+    Vector3 min = Vector3 { 10.0, 10.0, 10.0 };
+    Vector3 max = Vector3 { 50.0, 50.0, 50.0 };
+    Vector3 start = min;
+    Vector3 end = max;
 
-    Net net_;
-    Overlay overlay_;
-    Bullets bullets_;
-    Player player_;
+    Net net;
+    Overlay overlay;
+    Bullets bullets;
+    Player player;
 };
 
 #endif  // DIM3_GAME_HPP_H_

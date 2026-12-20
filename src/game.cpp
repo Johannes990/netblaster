@@ -4,6 +4,17 @@
 #include "../include/game.hpp"
 
 
+void Game::initialize() {
+    this->net = Net{};
+    this->net.initialize(ROOM_SIDE_LENGTH);
+    this->bullets = Bullets{};
+    this->bullets.initialize();
+    this->player = Player{};
+    this->player.initialize();
+    this->overlay = Overlay{};
+    this->overlay.initialize();
+}
+
 void Game::handleKeyboardInput() {
     Vector3 direction{0};
     float frameTime = GetFrameTime();
@@ -19,13 +30,13 @@ void Game::handleKeyboardInput() {
     if (IsKeyPressed(KEY_D)) {
         direction.x = -1.0;
     }
-    this->player_.translate(direction, frameTime);
+    this->player.translate(direction, frameTime);
 }
 
 void Game::handleMouseInput() {
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
         Vector3 direction = Vector3Subtract(camera.camera.target, camera.camera.position);
-        this->bullets_.addBullet(camera.camera.position, direction);
+        this->bullets.addBullet(camera.camera.position, direction);
     }
 
     const float MOUSE_WHEEL_TO_FOVY = 1.0f;
@@ -59,10 +70,10 @@ void Game::update() {
     this->handleKeyboardInput();
     this->handleMouseInput();
     // this->camera.update();
-    Vector3 player_pos = player_.getPosition();
+    Vector3 player_pos = player.position;
     Vector3 newCameraPos = Vector3{ player_pos.x, player_pos.y, player_pos.z - 2.0f};
     this->camera.camera.position = newCameraPos;
-    this->bullets_.update(ROOM_SIDE_LENGTH / 2);
+    this->bullets.update(ROOM_SIDE_LENGTH / 2);
 }
 
 void Game::drawRoom() {
@@ -143,23 +154,23 @@ void Game::drawNodes() {
 void Game::draw3D() {
     this->drawRoom();
     // this->drawNodes();
-    net_.drawNet();
-    this->bullets_.draw();
-    this->player_.draw();
+    net.drawNet();
+    this->bullets.draw();
+    this->player.draw();
 }
 
 void Game::drawPlayerTarget(int centerX, int centerY) {
-    DrawCircle(centerX, centerY, this->overlay_.inner_radius, this->overlay_.inner_color);
-    DrawCircleLines(centerX, centerY, this->overlay_.outer_radius, this->overlay_.outer_color);
+    DrawCircle(centerX, centerY, this->overlay.inner_radius, this->overlay.inner_color);
+    DrawCircleLines(centerX, centerY, this->overlay.outer_radius, this->overlay.outer_color);
 
-    int half_crosshair_height = this->overlay_.crosshair_height / 2;
-    int half_crosshair_width = this->overlay_.crosshair_width / 2;
+    int half_crosshair_height = this->overlay.crosshair_height / 2;
+    int half_crosshair_width = this->overlay.crosshair_width / 2;
     Vector2 horizontal_start = Vector2 {(float)centerX, (float)centerY - half_crosshair_height};
     Vector2 horizontal_end = Vector2 {(float)centerX, (float)centerY + half_crosshair_height};
     Vector2 vertical_start = Vector2 {(float)centerX - half_crosshair_width, (float)centerY};
     Vector2 vertical_end = Vector2 {(float)centerX + half_crosshair_width, (float)centerY};
-    DrawLineEx(horizontal_start, horizontal_end, this->overlay_.crosshair_line_thickness, this->overlay_.crosshair_color);
-    DrawLineEx(vertical_start, vertical_end, this->overlay_.crosshair_line_thickness, this->overlay_.crosshair_color);
+    DrawLineEx(horizontal_start, horizontal_end, this->overlay.crosshair_line_thickness, this->overlay.crosshair_color);
+    DrawLineEx(vertical_start, vertical_end, this->overlay.crosshair_line_thickness, this->overlay.crosshair_color);
 }
 
 void Game::drawOverlay(int centerX, int centerY) {

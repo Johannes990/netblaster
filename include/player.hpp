@@ -5,20 +5,17 @@
 #include "raymath.h"
 
 
-class Player {
-public:
-    Player() {}
-    void initialize();
-    void update();
-    void draw();
-    void translate(const Vector3 newPosition, const float dt);
-    const Vector3 getPosition() const { return position; }
-private:
+struct Player {
     Vector3 position;
     Vector3 direction;
     float speed;
     Vector3 size;
     Color color;
+
+    void initialize();
+    void update();
+    void draw();
+    void translate(const Vector3 newPosition, const float dt);
 };
 
 #endif  // DIM3_PLAYER_HPP_H_

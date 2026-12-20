@@ -9,21 +9,17 @@
 #define NET_MAX_OUTER_RADIUS    450
 #define NET_NODE_SIZE           6
 
-class Net {
-public:
-    Net(int max_side): max_side_(max_side) {}
-
-    void initialize();
+struct Net {
+    void initialize(int max_side);
     void drawNet();
-private:
     void drawNodes();
 
-    int max_side_;
-    Vector3 origins_[NET_NODE_COUNT];
-    Color colors_[NET_NODE_COUNT];
-    float radiuses_[NET_NODE_COUNT];
-    Vector3 edge_starts_[NET_EDGE_COUNT];
-    Vector3 edge_ends_[NET_EDGE_COUNT];
+    int max_side;
+    Vector3 origins[NET_NODE_COUNT];
+    Color colors[NET_NODE_COUNT];
+    float radiuses[NET_NODE_COUNT];
+    Vector3 edge_starts[NET_EDGE_COUNT];
+    Vector3 edge_ends[NET_EDGE_COUNT];
 };
 
 #endif  // DIM3_NET_HPP_H_
