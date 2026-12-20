@@ -17,12 +17,14 @@
 #define ROOM_WALL_COLOR                     BLACK
 #define ROOM_WALL_WIRE_COLOR                DARKGRAY
 #define LINE_DRAW_INTERVAL                  3
+#define TURRET_SHOOT_INTERVAL_MS            250
 
 struct Game {
     void initialize(int screen_width, int screen_height);
 
     void handleKeyboardInput(float dt);
     void handleMouseInput();
+    void update_turrets();
     void update();
 
     void drawPlayerTarget(int centerX, int centerY);
@@ -33,13 +35,14 @@ struct Game {
 
     void unload();
 
-    std::chrono::system_clock::time_point start_time;
+    std::chrono::system_clock::time_point turret_shoot_time;
     std::chrono::system_clock::time_point last_line_draw_time;
 
     Vector3 min = Vector3 { 10.0, 10.0, 10.0 };
     Vector3 max = Vector3 { 50.0, 50.0, 50.0 };
     Vector3 start = min;
     Vector3 end = max;
+    Vector3 turret_position;
 
     Net net;
     Overlay overlay;

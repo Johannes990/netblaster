@@ -1,12 +1,16 @@
+#include <chrono>
+
 #include "raylib.h"
 #include "raymath.h"
 
 #include "../include/game.hpp"
+#include "../include/utils.hpp"
 
 
 void Game::initialize(int screen_width, int screen_height) {
-    this->start_time = std::chrono::system_clock::now();
+    this->turret_shoot_time = std::chrono::system_clock::now();
     this->last_line_draw_time = std::chrono::system_clock::now();
+    this->turret_position = randBoundedVec3(this->min, this->max);
 
     this->net = Net{};
     this->net.initialize(ROOM_SIDE_LENGTH);
@@ -39,14 +43,23 @@ void Game::handleKeyboardInput(float dt) {
         input.y = -1.0;
     }
     this->player.move(input, dt);
-    // this->player.translate(direction, frameTime);
 }
 
 void Game::handleMouseInput() {
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
         float muzzle = this->player.size.z * 0.5f + this->bullets.bullet_properties.radius;
         Vector3 start = Vector3Add(this->player.position, Vector3Scale(this->player.direction, muzzle));
-        this->bullets.addBullet(start, player.direction);
+        this->bullets.addBullet(start, player.direction, BulletType::FRIENDLY);
+    }
+}
+
+void Game::update_turrets() {
+    auto now = std::chrono::system_clock::now();
+
+    if (now - turret_shoot_time > std::chrono::milliseconds(TURRET_SHOOT_INTERVAL_MS)) {
+        turret_shoot_time = now;
+        Vector3 direction = Vector3Subtract(this->player.position, this->turret_position);
+        this->bullets.addBullet(this->turret_position, direction, BulletType::ENEMY);
     }
 }
 
@@ -55,8 +68,9 @@ void Game::update() {
     this->player.update(dt);  // called before handleKeyboardInput to get current orientation
     this->handleKeyboardInput(dt);
     this->handleMouseInput();
+    this->update_turrets();
 
-    this->bullets.update(ROOM_SIDE_LENGTH / 2, dt);
+    this->bullets.update(ROOM_SIDE_LENGTH / 2, dt, this->player);
 }
 
 void Game::drawRoom() {
