@@ -13,11 +13,10 @@ void Bullets::initialize() {
     }
 }
 
-void Bullets::update(int half_room_size) {
-    float frameTime = GetFrameTime();
+void Bullets::update(int half_room_size, float dt) {
     for (int i = 0; i < MAX_BULLETS; i++) {
         if (this->impact_time[i] > 0.0) {
-            this->impact_time[i] -= frameTime;
+            this->impact_time[i] -= dt;
         }
 
         if (!this->alive[i]) {
@@ -33,7 +32,7 @@ void Bullets::update(int half_room_size) {
         this->previous_positions[i] = this->current_positions[i];
         this->current_positions[i] = updatePositionWithDirectionAndSpeed(this->current_positions[i],
                                                                          this->directions[i],
-                                                                         frameTime * this->bullet_properties.speed);
+                                                                         dt * this->bullet_properties.speed);
     }
 }
 

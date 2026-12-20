@@ -1,7 +1,8 @@
 #include "../include/player.hpp"
-#include "../include/utils.hpp"
 #include "raylib.h"
 #include "raymath.h"
+#include "rlgl.h"
+
 
 void Player::initialize() {
     this->direction = Vector3{ 0.0f, 0.0f, -1.0f };
@@ -11,11 +12,13 @@ void Player::initialize() {
     this->speed = 1.0;
     this->yaw = 0.0;
     this->pitch = 0.0;
-    this->size = Vector3{ 0.5f, 0.5f, 0.5f };
+    this->visual_yaw = this->yaw;
+    this->visual_pitch = this->pitch;
+    this->size = Vector3{ PLAYER_SHORT_LENGTH, PLAYER_SHORT_LENGTH, PLAYER_LONG_LENGTH };
     this->color = Color{200, 255, 155, 255};
 }
 
-void Player::update() {
+void Player::update(float dt) {
     Vector2 md = GetMouseDelta();
     this->yaw += md.x * LOOK_SENSITIVITY_X;
     this->pitch -= md.y * LOOK_SENSITIVITY_Y;
@@ -28,6 +31,9 @@ void Player::update() {
     };
     this->right = { cosf(this->yaw), 0.0f, sinf(this->yaw) };
     this->up = Vector3Normalize(Vector3CrossProduct(this->right, this->direction));
+    float alpha = 1.0f - expf(-ORIENTATION_ALIGN_RATE * dt);
+    this->visual_yaw += (this->yaw - this->visual_yaw) * alpha;
+    this->visual_pitch += (this->pitch - this->visual_pitch) * alpha;
 }
 
 void Player::move(Vector3 input, float dt) {
@@ -42,7 +48,7 @@ void Player::move(Vector3 input, float dt) {
 }
 
 void Player::draw() {
-    DrawCubeV(this->position, this->size, this->color);
+    // DrawCubeV(this->position, this->size, this->color);
     // DrawCylinderEx(
     //     Vector3Subtract(this->position, this->size),
     //     Vector3Add(this->position, this->size),
@@ -51,6 +57,12 @@ void Player::draw() {
     //     6,
     //     this->color
     // );
+    rlPushMatrix();
+    rlTranslatef(this->position.x, this->position.y, this->position.z);
+    rlRotatef(-this->visual_yaw * RAD2DEG, 0.0f, 1.0f, 0.0f);   // yaw around world Y
+    rlRotatef(this->visual_pitch * RAD2DEG, 1.0, 0.0f, 0.0f);   // pitch around local X
+    DrawCubeV(Vector3{ 0.0f, 0.0f, 0.0f }, this->size, this->color);
+    rlPopMatrix();
 }
 
 void Player::translate(const Vector3 newPosition, const float dt) {

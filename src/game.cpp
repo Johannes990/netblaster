@@ -18,9 +18,8 @@ void Game::initialize(int screen_width, int screen_height) {
     this->overlay.initialize(Vector2{ (float)screen_width / 2, (float)screen_height / 2});
 }
 
-void Game::handleKeyboardInput() {
+void Game::handleKeyboardInput(float dt) {
     Vector3 input{0};
-    float dt = GetFrameTime();
     if (IsKeyDown(KEY_W)) {
         input.z = 1.0;
     }
@@ -45,18 +44,19 @@ void Game::handleKeyboardInput() {
 
 void Game::handleMouseInput() {
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
-        float muzzle = Vector3Length(this->player.size) * 0.5f + this->bullets.bullet_properties.radius;
+        float muzzle = this->player.size.z * 0.5f + this->bullets.bullet_properties.radius;
         Vector3 start = Vector3Add(this->player.position, Vector3Scale(this->player.direction, muzzle));
         this->bullets.addBullet(start, player.direction);
     }
 }
 
 void Game::update() {
-    this->player.update();  // called before handleKeyboardInput to get current orientation
-    this->handleKeyboardInput();
+    float dt = GetFrameTime();
+    this->player.update(dt);  // called before handleKeyboardInput to get current orientation
+    this->handleKeyboardInput(dt);
     this->handleMouseInput();
 
-    this->bullets.update(ROOM_SIDE_LENGTH / 2);
+    this->bullets.update(ROOM_SIDE_LENGTH / 2, dt);
 }
 
 void Game::drawRoom() {

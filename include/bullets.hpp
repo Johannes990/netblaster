@@ -36,7 +36,7 @@ struct Bullets {
     float impact_time[MAX_BULLETS] = {};
 
     void initialize();
-    void update(int half_room_size);
+    void update(int half_room_size, float dt);
     void addBullet(Vector3 location, Vector3 direction);
     void draw();
     bool collisionWithRoom(Vector3 location, int room_size);

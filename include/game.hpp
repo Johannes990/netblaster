@@ -21,7 +21,7 @@
 struct Game {
     void initialize(int screen_width, int screen_height);
 
-    void handleKeyboardInput();
+    void handleKeyboardInput(float dt);
     void handleMouseInput();
     void update();
 
