@@ -4,7 +4,7 @@
 #include "../include/game.hpp"
 
 
-void Game::initialize() {
+void Game::initialize(int screen_width, int screen_height) {
     this->start_time = std::chrono::system_clock::now();
     this->last_line_draw_time = std::chrono::system_clock::now();
 
@@ -15,7 +15,7 @@ void Game::initialize() {
     this->player = Player{};
     this->player.initialize();
     this->overlay = Overlay{};
-    this->overlay.initialize();
+    this->overlay.initialize(Vector2{ (float)screen_width / 2, (float)screen_height / 2});
 }
 
 void Game::handleKeyboardInput() {
@@ -33,7 +33,7 @@ void Game::handleKeyboardInput() {
     if (IsKeyPressed(KEY_D)) {
         direction.x = -1.0;
     }
-    this->player.translate(direction, frameTime);
+    // this->player.translate(direction, frameTime);
 }
 
 void Game::handleMouseInput() {
@@ -132,20 +132,6 @@ void Game::draw3D() {
     this->player.draw();
 }
 
-void Game::drawPlayerTarget(int centerX, int centerY) {
-    DrawCircle(centerX, centerY, this->overlay.inner_radius, this->overlay.inner_color);
-    DrawCircleLines(centerX, centerY, this->overlay.outer_radius, this->overlay.outer_color);
-
-    int half_crosshair_height = this->overlay.crosshair_height / 2;
-    int half_crosshair_width = this->overlay.crosshair_width / 2;
-    Vector2 horizontal_start = Vector2 {(float)centerX, (float)centerY - half_crosshair_height};
-    Vector2 horizontal_end = Vector2 {(float)centerX, (float)centerY + half_crosshair_height};
-    Vector2 vertical_start = Vector2 {(float)centerX - half_crosshair_width, (float)centerY};
-    Vector2 vertical_end = Vector2 {(float)centerX + half_crosshair_width, (float)centerY};
-    DrawLineEx(horizontal_start, horizontal_end, this->overlay.crosshair_line_thickness, this->overlay.crosshair_color);
-    DrawLineEx(vertical_start, vertical_end, this->overlay.crosshair_line_thickness, this->overlay.crosshair_color);
-}
-
-void Game::drawOverlay(int centerX, int centerY) {
-    this->drawPlayerTarget(centerX, centerY);
+void Game::drawOverlay() {
+    this->overlay.draw();
 }

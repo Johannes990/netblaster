@@ -19,7 +19,7 @@
 #define LINE_DRAW_INTERVAL                  3
 
 struct Game {
-    void initialize();
+    void initialize(int screen_width, int screen_height);
 
     void handleKeyboardInput();
     void handleMouseInput();
@@ -29,7 +29,7 @@ struct Game {
     void drawRoom();
     void drawNodes();
     void draw3D();
-    void drawOverlay(int centerX, int centerY);
+    void drawOverlay();
 
     std::chrono::system_clock::time_point start_time;
     std::chrono::system_clock::time_point last_line_draw_time;

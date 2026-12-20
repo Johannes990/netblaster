@@ -134,7 +134,7 @@ void drawPerfGraphs() {
 int main(void) {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "3d game");
     Game game = Game{};
-    game.initialize();
+    game.initialize(SCREEN_WIDTH, SCREEN_HEIGHT);
     GameCamera game_camera = GameCamera{};
     game_camera.initialize();
     DisableCursor();
@@ -153,7 +153,7 @@ int main(void) {
         #endif
         // update
         game.update();
-        game_camera.update(game.player.position);
+        game_camera.update(game.player.position, game.player.direction);
 
         #if defined(PERF_MEASURE)
         float update_time = (float)std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::system_clock::now() - start).count() / 1000.0f;
@@ -185,7 +185,7 @@ int main(void) {
 
         EndMode3D();
 
-        game.drawOverlay(SCREEN_WIDTH / 2 ,SCREEN_HEIGHT / 2);
+        game.drawOverlay();
 
         #if defined(PERF_MEASURE)
         if (next_idx == HISTORY_SIZE - 1) {

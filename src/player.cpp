@@ -12,7 +12,12 @@ void Player::initialize() {
 }
 
 void Player::update() {
-    Vector3 new_position = updatePositionWithDirectionAndSpeed(this->position, this->direction, this->speed);
+    Vector2 mouse_sensitivity = { 0.001f, 0.001f };
+    Vector2 mouseDelta = GetMouseDelta();
+    Vector3 addition = { mouseDelta.x * mouse_sensitivity.x, mouseDelta.y * mouse_sensitivity.y, 0.0f };
+    this->direction = Vector3Add(this->direction, addition);
+    // float dt = GetFrameTime();
+    // Vector3 new_position = updatePositionWithDirectionAndSpeed(this->position, this->direction, this->speed);
 }
 
 void Player::draw() {
