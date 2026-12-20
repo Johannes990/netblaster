@@ -4,6 +4,24 @@
 #include "rlgl.h"
 
 
+static void inline applyAxisThrust(float& v, float input, float max_speed, float accel, float dt) {
+    if (input == 0.0f) {
+        return;
+    }
+
+    // pushing further in a direction while already at cap does nothing
+    if (v * input > 0.0f && fabs(v) >= max_speed) return;
+
+    float new_v = v + input * accel * dt;
+
+    // cap speed at maximum
+    if (new_v * input > max_speed) {
+        new_v = input * max_speed;
+    }
+
+    v = new_v;
+}
+
 void Player::initialize() {
     this->direction = Vector3{ 0.0f, 0.0f, -1.0f };
     this->position = Vector3{ 0.0f, 0.0f, 0.0f };
@@ -37,13 +55,21 @@ void Player::update(float dt) {
 }
 
 void Player::move(Vector3 input, float dt) {
+    float vf = Vector3DotProduct(this->velocity, this->direction);
+    float vr = Vector3DotProduct(this->velocity, this->right);
+    float vu = Vector3DotProduct(this->velocity, this->up);
+
+    float nf = vf, nr = vr, nu = vu;
+    applyAxisThrust(nf, input.z, MAX_AXIS_MOVEMENT_SPEED, FORWARD_ACCELERATION, dt);
+    applyAxisThrust(nr, input.x, MAX_AXIS_MOVEMENT_SPEED, LATERAL_ACCELERATION, dt);
+    applyAxisThrust(nu, input.y, MAX_AXIS_MOVEMENT_SPEED, LATERAL_ACCELERATION, dt);
     this->velocity = Vector3Add(
         this->velocity,
         Vector3Add(
             Vector3Add(
-                Vector3Scale(this->right, input.x * SIDEWAYS_MOVE_SPEED),
-                Vector3Scale(this->up, input.y * SIDEWAYS_MOVE_SPEED)),
-            Vector3Scale(this->direction, input.z * FORWARD_MOVE_SPEED)
+                Vector3Scale(this->right, nr - vr),
+                Vector3Scale(this->up, nu - vu)),
+            Vector3Scale(this->direction, nf - vf)
         )
     );
     this->position = Vector3Add(this->position, Vector3Scale(this->velocity, dt));
