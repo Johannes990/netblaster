@@ -1,5 +1,6 @@
 #include "../include/game_camera.hpp"
 #include "raylib.h"
+#include "raymath.h"
 
 
 void GameCamera::initialize() {
@@ -14,8 +15,20 @@ void GameCamera::initialize() {
     this->camera.projection = CAMERA_PERSPECTIVE;
 }
 
-void GameCamera::update(Vector3 player_pos, Vector3 player_dir) {
-    Vector3 newCameraPos = Vector3{ player_pos.x, player_pos.y, player_pos.z - 2.0f};
-    this->camera.position = newCameraPos;
-    this->camera.target = player_dir;
+void GameCamera::update(Vector3 player_pos, Vector3 player_forward) {
+    Vector3 world_up = {0.0, 0.0, 1.0};
+    this->camera.position = Vector3Add(
+        player_pos,
+        Vector3Add(
+            Vector3Scale(player_forward, this->camera_properties.distance),
+            Vector3Scale(world_up, this->camera_properties.height_offset)
+        )
+    );
+    this->camera.target = Vector3Add(
+        player_pos,
+        Vector3Add(
+            Vector3Scale(player_forward, this->camera_properties.distance),
+            Vector3Scale(world_up, this->camera_properties.target_up_offset)
+        )
+    );
 }

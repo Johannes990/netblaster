@@ -6,18 +6,16 @@
 
 
 struct CameraProperties {
-    float camera_move_speed;
-    float camera_rotation_speed;
-    float camera_orbital_speed;
-    float camera_pan_speed;
-    float camera_mouse_sensitivity;
+    float distance;
+    float height_offset;
+    float target_forward_offset;
+    float target_up_offset;
 
     void initialize() {
-        camera_move_speed = 14.0;
-        camera_rotation_speed = 1.0;
-        camera_orbital_speed = 1.0;
-        camera_pan_speed = 0.1;
-        camera_mouse_sensitivity = 0.00333;
+        distance = 8.0;
+        height_offset = 3.0;
+        target_forward_offset = 10.0;
+        target_up_offset = 2.0;
     }
 };
 
@@ -27,7 +25,7 @@ struct GameCamera {
     Camera camera;
 
     void initialize();
-    void update(Vector3 player_pos, Vector3 player_dir);
+    void update(Vector3 player_pos, Vector3 player_forward);
 };
 
 #endif  // DIM3_GAME_CAMERA_HPP_H_

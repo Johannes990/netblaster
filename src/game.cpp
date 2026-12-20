@@ -19,27 +19,33 @@ void Game::initialize(int screen_width, int screen_height) {
 }
 
 void Game::handleKeyboardInput() {
-    Vector3 direction{0};
-    float frameTime = GetFrameTime();
-    if (IsKeyPressed(KEY_W)) {
-        direction.y = 1.0;
+    Vector3 input{0};
+    float dt = GetFrameTime();
+    if (IsKeyDown(KEY_W)) {
+        input.z = 1.0;
     }
-    if (IsKeyPressed(KEY_S)) {
-        direction.y = -1.0;
+    if (IsKeyDown(KEY_S)) {
+        input.z = -1.0;
     }
-    if (IsKeyPressed(KEY_A)) {
-        direction.x = 1.0;
+    if (IsKeyDown(KEY_D)) {
+        input.x = 1.0;
     }
-    if (IsKeyPressed(KEY_D)) {
-        direction.x = -1.0;
+    if (IsKeyDown(KEY_A)) {
+        input.x = -1.0;
     }
+    if (IsKeyDown(KEY_SPACE)) {
+        input.y = 1.0;
+    }
+    if (IsKeyDown(KEY_LEFT_SHIFT)) {
+        input.y = -1.0;
+    }
+    this->player.move(input, dt);
     // this->player.translate(direction, frameTime);
 }
 
 void Game::handleMouseInput() {
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
-        Vector3 direction = Vector3Subtract(player.direction, player.position);
-        this->bullets.addBullet(player.position, direction);
+        this->bullets.addBullet(player.position, player.direction);
     }
 }
 

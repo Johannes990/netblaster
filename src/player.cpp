@@ -4,20 +4,36 @@
 #include "raymath.h"
 
 void Player::initialize() {
-    this->direction = Vector3{ 0.0f, 2.0f, 0.0f };
-    this->position = Vector3{ 0.0f, 2.0f, 4.0f };
+    this->direction = Vector3{ 0.0f, 0.0f, -1.0f };
+    this->position = Vector3{ 0.0f, 0.0f, 0.0f };
     this->speed = 1.0;
+    this->yaw = 0.0;
+    this->pitch = 0.0;
     this->size = Vector3{ 0.5f, 0.5f, 0.5f };
     this->color = Color{200, 255, 155, 255};
 }
 
 void Player::update() {
-    Vector2 mouse_sensitivity = { 0.001f, 0.001f };
-    Vector2 mouseDelta = GetMouseDelta();
-    Vector3 addition = { mouseDelta.x * mouse_sensitivity.x, mouseDelta.y * mouse_sensitivity.y, 0.0f };
-    this->direction = Vector3Add(this->direction, addition);
-    // float dt = GetFrameTime();
-    // Vector3 new_position = updatePositionWithDirectionAndSpeed(this->position, this->direction, this->speed);
+    Vector2 md = GetMouseDelta();
+    this->yaw += md.x * LOOK_SENSITIVITY_X;
+    this->pitch -= md.y * LOOK_SENSITIVITY_Y;
+    Clamp(this->pitch, -89.0, 89.0);
+    this->direction = Vector3{
+        (float) sin(this->yaw) * (float) cos(this->pitch),
+        (float) sin(this->pitch),
+        (float) -cos(this->yaw) * (float) cos(this->pitch)
+    };
+}
+
+void Player::move(Vector3 local_input, float dt) {
+    Vector3 forward = direction;
+    Vector3 right = Vector3Normalize(Vector3CrossProduct(forward, {0.0, 1.0, 0.0}));
+    Vector3 up = {0.0, 1.0, 0.0};
+    Vector3 delta = {right.x * local_input.x, up.y * local_input.y, forward.z * local_input.z};
+    if (Vector3Length(delta) > 1.0) {
+        delta = Vector3Normalize(delta);
+    }
+    this->position += Vector3Scale(delta, dt * MOVE_SPEED);
 }
 
 void Player::draw() {

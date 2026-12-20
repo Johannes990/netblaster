@@ -5,15 +5,15 @@ void Overlay::initialize(Vector2 center_screen) {
     unsigned char crosshair_gray = 100;
     unsigned char inner_gray = 200;
     unsigned char alpha = 255;
-    center_screen = center_screen;
-    inner_radius = 3;
-    outer_radius = 8;
-    crosshair_height = 20.0f;
-    crosshair_width = 20.0f;
-    crosshair_line_thickness = 2;
-    inner_color = Color {inner_gray, inner_gray, inner_gray, alpha};
-    outer_color = Color {inner_gray, inner_gray, inner_gray, alpha};
-    crosshair_color = Color {crosshair_gray, crosshair_gray, crosshair_gray, alpha};
+    this->center_screen = center_screen;
+    this->inner_radius = 3;
+    this->outer_radius = 8;
+    this->crosshair_height = 20.0f;
+    this->crosshair_width = 20.0f;
+    this->crosshair_line_thickness = 2;
+    this->inner_color = Color {inner_gray, inner_gray, inner_gray, alpha};
+    this->outer_color = Color {inner_gray, inner_gray, inner_gray, alpha};
+    this->crosshair_color = Color {crosshair_gray, crosshair_gray, crosshair_gray, alpha};
 }
 
 void Overlay::draw() {
