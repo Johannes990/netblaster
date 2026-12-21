@@ -58,7 +58,12 @@ void Game::update_turrets() {
 
     if (now - turret_shoot_time > std::chrono::milliseconds(TURRET_SHOOT_INTERVAL_MS)) {
         turret_shoot_time = now;
-        Vector3 direction = Vector3Subtract(this->player.position, this->turret_position);
+        const float distance = Vector3Length(Vector3Subtract(this->player.position, this->turret_position));
+        const float dt = distance / 350.0f;   // 350 - enemy bullet speed
+        const float scale = 1.001;
+        Vector3 new_location = Vector3Add(Vector3Scale(this->player.velocity, dt * scale), this->player.position);
+        Vector3 direction = Vector3Subtract(new_location, this->turret_position);
+        // Vector3 direction = Vector3Subtract(this->player.position, this->turret_position);
         this->bullets.addBullet(this->turret_position, direction, BulletType::ENEMY);
     }
 }
