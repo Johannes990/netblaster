@@ -10,10 +10,12 @@ set "OUTPUT=%~dpn1.exe"
 
 set EXTRA_DEFINES=/DPERF_MEASURE
 
-cl /nologo /O2 /TP /MD /favor:AMD64 /fp:fast /arch:AVX2 /I"%RAYLIB_INCLUDE_DIR%" /I"%GAME_INCLUDE_DIR%" %EXTRA_DEFINES% ^
+set COMPILER_FLAGS=/nologo /O2 /GL /TP /MD /fp:fast /arch:AVX2
+
+cl %COMPILER_FLAGS% /I"%RAYLIB_INCLUDE_DIR%" /I"%GAME_INCLUDE_DIR%" %EXTRA_DEFINES% ^
     "%~dp0src\main.cpp" "%~dp0src\game.cpp" "%~dp0src\net.cpp" "%~dp0src\utils.cpp" ^
     "%~dp0src\bullets.cpp" "%~dp0src\game_camera.cpp" "%~dp0src\player.cpp" "%~dp0src\overlay.cpp" ^
-    /link /OUT:"%OUTPUT%" /LIBPATH:"%RAYLIB_LIB_DIR%" ^
+    /link /LTCG /OUT:"%OUTPUT%" /LIBPATH:"%RAYLIB_LIB_DIR%" ^
     raylib.lib opengl32.lib gdi32.lib winmm.lib user32.lib shell32.lib
 
 if errorlevel 1 exit /b %errorlevel%
