@@ -39,13 +39,13 @@ struct Bullets {
     bool alive[MAX_BULLETS];
     Vector3 current_positions[MAX_BULLETS] = {};
     Vector3 previous_positions[MAX_BULLETS] = {};
-    Vector3 directions[MAX_BULLETS] = {};
+    Vector3 velocities[MAX_BULLETS] = {};
     float impact_time[MAX_BULLETS] = {};
     BulletType types[MAX_BULLETS] = {};
 
     void initialize();
     void update(int half_room_size, float dt, const Player player);
-    void addBullet(Vector3 location, Vector3 direction, BulletType type);
+    void addBullet(Vector3 location, Vector3 velocity, BulletType type);
     void draw();
     bool collisionWithRoom(Vector3 location, int room_size);
     bool segmentHitsPlayer(Vector3 from, Vector3 to, const Player& player);

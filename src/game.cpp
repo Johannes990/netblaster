@@ -47,25 +47,37 @@ void Game::handleKeyboardInput(float dt) {
 
 void Game::handleMouseInput() {
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
-        float muzzle = this->player.size.z * 0.5f + this->bullets.bullet_properties.radius;
-        Vector3 start = Vector3Add(this->player.position, Vector3Scale(this->player.direction, muzzle));
-        this->bullets.addBullet(start, player.direction, BulletType::FRIENDLY);
+        const float muzzle = this->player.size.z * 0.5f + this->bullets.bullet_properties.radius;
+        const Vector3 start = Vector3Add(this->player.position, Vector3Scale(this->player.direction, muzzle));
+        constexpr float bullet_speed = 100.0f;
+        constexpr float inheritance = 0.8;  // 0.0 - none, 1.0 - full
+        const Vector3 bullet_velocity = Vector3Add(
+            Vector3Scale(this->player.direction, bullet_speed),
+            Vector3Scale(this->player.velocity, inheritance)
+        );
+        this->bullets.addBullet(start, bullet_velocity, BulletType::FRIENDLY);
     }
 }
 
 void Game::update_turrets() {
     auto now = std::chrono::system_clock::now();
 
-    if (now - turret_shoot_time > std::chrono::milliseconds(TURRET_SHOOT_INTERVAL_MS)) {
-        turret_shoot_time = now;
-        const float distance = Vector3Length(Vector3Subtract(this->player.position, this->turret_position));
-        const float dt = distance / 350.0f;   // 350 - enemy bullet speed
-        const float scale = 1.001;
-        Vector3 new_location = Vector3Add(Vector3Scale(this->player.velocity, dt * scale), this->player.position);
-        Vector3 direction = Vector3Subtract(new_location, this->turret_position);
-        // Vector3 direction = Vector3Subtract(this->player.position, this->turret_position);
-        this->bullets.addBullet(this->turret_position, direction, BulletType::ENEMY);
+    if (now - turret_shoot_time <= std::chrono::milliseconds(TURRET_SHOOT_INTERVAL_MS)) {
+        return;
     }
+
+    turret_shoot_time = now;
+
+    constexpr float bullet_speed = 350.0;
+    const float distance = Vector3Length(Vector3Subtract(this->player.position, this->turret_position));
+    const float dt = distance / bullet_speed;   // 350 - enemy bullet speed
+    const float scale = 0.94;
+    const Vector3 new_location = Vector3Add(Vector3Scale(this->player.velocity, dt * scale), this->player.position);
+    const Vector3 direction = Vector3Subtract(new_location, this->turret_position);
+    const Vector3 velocity = Vector3Scale(Vector3Normalize(direction), bullet_speed);
+    // Vector3 direction = Vector3Subtract(this->player.position, this->turret_position);
+    this->bullets.addBullet(this->turret_position, velocity, BulletType::ENEMY);
+
 }
 
 void Game::update() {

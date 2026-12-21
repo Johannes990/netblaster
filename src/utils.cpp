@@ -2,7 +2,7 @@
 
 #include "../include/utils.hpp"
 
-Vector3 randBoundedVec3(Vector3 min, Vector3 max) {
+Vector3 randBoundedVec3(const Vector3 min, const Vector3 max) {
     float x = GetRandomValue(min.x, max.x);
     float y = GetRandomValue(min.y, max.y);
     float z = GetRandomValue(min.z, max.z);
@@ -10,10 +10,10 @@ Vector3 randBoundedVec3(Vector3 min, Vector3 max) {
     return Vector3 { x, y, z };
 }
 
-Vector3 updatePositionWithDirectionAndSpeed(const Vector3 position, const Vector3 direction, const float speed) {
+Vector3 updatePositionWithVelocity(const Vector3 position, const Vector3 velocity, const float dt) {
     return Vector3{
-        position.x + (direction.x * speed),
-        position.y + (direction.y * speed),
-        position.z + (direction.z * speed)
+        position.x + (velocity.x * dt),
+        position.y + (velocity.y * dt),
+        position.z + (velocity.z * dt)
     };
 }

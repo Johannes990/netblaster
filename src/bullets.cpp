@@ -32,24 +32,10 @@ void Bullets::update(int half_room_size, float dt,
             continue;
         }
 
-        BulletType bullet_type = this->types[i];
-        float speed;
-        switch (bullet_type) {
-            case BulletType::NONE:
-                speed = 0.0;
-                break;
-            case BulletType::FRIENDLY:
-                speed = PLAYER_BULLET_SPEED;
-                break;
-            case BulletType::ENEMY:
-                speed = ENEMY_BULLET_SPEED;
-                break;
-        }
-
-        Vector3 next = updatePositionWithDirectionAndSpeed(this->current_positions[i],
-                                                           this->directions[i],
-                                                           dt * speed);
-        if (bullet_type == BulletType::ENEMY &&
+        Vector3 next = updatePositionWithVelocity(this->current_positions[i],
+                                                  this->velocities[i],
+                                                  dt);
+        if (this->types[i] == BulletType::ENEMY &&
                 segmentHitsPlayer(this->current_positions[i], next, player)) {
             this->alive[i] = false;
             this->impact_time[i] = this->bullet_properties.impact_time;
@@ -62,7 +48,7 @@ void Bullets::update(int half_room_size, float dt,
     }
 }
 
-void Bullets::addBullet(Vector3 location, Vector3 direction, BulletType type) {
+void Bullets::addBullet(Vector3 location, Vector3 velocity, BulletType type) {
     this->alive_idx += 1;
 
     if (alive_idx >= MAX_BULLETS) {
@@ -75,9 +61,9 @@ void Bullets::addBullet(Vector3 location, Vector3 direction, BulletType type) {
 
     this->alive[alive_idx] = true;
     this->current_positions[alive_idx] = location;
-    float direction_length = Vector3Length(direction);
-    Vector3 normalized = Vector3{direction.x / direction_length, direction.y / direction_length, direction.z / direction_length};
-    this->directions[alive_idx] = normalized;
+    // float vel_magnitude = Vector3Length(velocity);
+    // Vector3 normalized = Vector3{velocity.x / vel_magnitude, velocity.y / vel_magnitude, velocity.z / vel_magnitude};
+    this->velocities[alive_idx] = velocity;
     this->types[alive_idx] = type;
 }
 
