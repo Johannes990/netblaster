@@ -15,6 +15,7 @@
 #define PLAYER_SHORT_LENGTH         0.5f
 
 struct Player {
+    Model mesh_model;
     Vector3 position;
     Vector3 direction;
     Vector3 right;
@@ -28,6 +29,7 @@ struct Player {
     Color color;
 
     void initialize();
+    void clean();
     void update(float dt);
     void draw();
     void move(Vector3 local_input, float dt);

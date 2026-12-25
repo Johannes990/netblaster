@@ -23,6 +23,7 @@ static void inline applyAxisThrust(float& v, float input, float max_speed, float
 }
 
 void Player::initialize() {
+    this->mesh_model = LoadModel("assets/test.glb");
     this->direction = Vector3{ 0.0f, 0.0f, -1.0f };
     this->position = Vector3{ 0.0f, 0.0f, 0.0f };
     this->right = Vector3{ 1.0f, 0.0f, 0.0f };
@@ -34,6 +35,10 @@ void Player::initialize() {
     this->visual_pitch = this->pitch;
     this->size = Vector3{ PLAYER_SHORT_LENGTH, PLAYER_SHORT_LENGTH, PLAYER_LONG_LENGTH };
     this->color = Color{200, 255, 155, 255};
+}
+
+void Player::clean() {
+    UnloadModel(this->mesh_model);
 }
 
 void Player::update(float dt) {
@@ -80,6 +85,7 @@ void Player::draw() {
     rlTranslatef(this->position.x, this->position.y, this->position.z);
     rlRotatef(-this->visual_yaw * RAD2DEG, 0.0f, 1.0f, 0.0f);   // yaw around world Y
     rlRotatef(this->visual_pitch * RAD2DEG, 1.0, 0.0f, 0.0f);   // pitch around local X
-    DrawCubeV(Vector3{ 0.0f, 0.0f, 0.0f }, this->size, this->color);
+    // DrawCubeV(Vector3{ 0.0f, 0.0f, 0.0f }, this->size, this->color);
+    DrawModel(this->mesh_model, Vector3{0.0f, 0.0f, 0.0f}, 1.0f, WHITE);
     rlPopMatrix();
 }
