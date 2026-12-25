@@ -2,7 +2,6 @@
 #define DIM3_PLAYER_HPP_H_
 
 #include "raylib.h"
-#include "raymath.h"
 
 
 #define LOOK_SENSITIVITY_X          0.001f
