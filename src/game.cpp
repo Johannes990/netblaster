@@ -179,4 +179,5 @@ void Game::drawOverlay() {
 
 void Game::unload() {
     this->net.unload();
+    this->player.clean();
 }

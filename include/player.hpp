@@ -8,8 +8,8 @@
 #define LOOK_SENSITIVITY_X          0.001f
 #define LOOK_SENSITIVITY_Y          0.001f
 #define MAX_AXIS_MOVEMENT_SPEED     25.0f
-#define FORWARD_ACCELERATION        13.0f
-#define LATERAL_ACCELERATION        4.0f
+#define FORWARD_ACCELERATION        20.0f
+#define LATERAL_ACCELERATION        10.0f
 #define ORIENTATION_ALIGN_RATE      8.0f
 #define PLAYER_LONG_LENGTH          2.0f
 #define PLAYER_SHORT_LENGTH         0.5f
